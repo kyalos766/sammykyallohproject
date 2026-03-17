@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo img { height: 65px; width: auto; }
+    nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; padding-bottom: 0.25rem; }
+    nav a:hover { color: #66b2ff; }
+    
+    .page-header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .page-header h1 { font-size: 2.8rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -1px; }
+    .page-header p { font-size: 1.1rem; opacity: 0.95; font-weight: 500; }
+
+    .content-section {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      margin: 2rem 0;
+    }
+    .content-section h2 {
+      color: #cc0000;
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+      border-bottom: 4px solid #66b2ff;
+      padding-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .content-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .about-card {
+      background: white;
+      padding: 2rem;
+      border-left: 4px solid #cc0000;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .about-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .about-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .team-member {
+      background: white;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border-top: 3px solid #cc0000;
+    }
+    .team-member h3 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+    }
+    .team-member p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .team-member .title {
+      color: #cc0000;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    .timeline-item {
+      display: flex;
+      margin-bottom: 2rem;
+    }
+    .timeline-item:nth-child(odd) .content {
+      margin-left: 2rem;
+    }
+    .timeline-item:nth-child(even) .content {
+      margin-right: 2rem;
+    }
+    .timeline-marker {
+      width: 20px;
+      height: 20px;
+      background: #cc0000;
+      border-radius: 50%;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+    .content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border-left: 3px solid #cc0000;
+    }
+    .content h4 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+    }
+    .content p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .values-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .value-box {
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #cc0000;
+    }
+    .value-box h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .value-box p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    footer h3 { margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    footer p { font-size: 0.95rem; line-height: 1.9; }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; }
+      .page-header h1 { font-size: 2rem; }
+      .content-section { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="news.html">News & Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>About Tassia School</h1>
+    <p>Discover Our History, Values, and Commitment to Excellence</p>
+  </div>
+
+  <!-- School Overview -->
+  <section class="content-section">
+    <h2>📖 Our Story</h2>
+    <p>Tassia School was founded with a vision to provide quality education that combines academic excellence with strong Christian values. Since our inception, we have been dedicated to developing well-rounded individuals who excel academically and grow spiritually.</p>
+    <p>Our institution has consistently maintained high academic standards, with our students achieving outstanding results in national examinations. We are proud of our track record in producing graduates who go on to pursue successful careers and make meaningful contributions to society.</p>
+    <p>Over the years, we have invested in modern facilities, recruited qualified educators, and developed innovative programs to ensure our students receive the best education possible. Our commitment to excellence remains unwavering.</p>
+  </section>
+
+  <!-- Core Values -->
+  <section class="content-section">
+    <h2>💎 Our Core Values</h2>
+    <div class="values-section">
+      <div class="value-box">
+        <h3>🙏 Faith</h3>
+        <p>We nurture spiritual growth and Christian principles, teaching students to live with integrity and compassion.</p>
+      </div>
+      <div class="value-box">
+        <h3>📚 Excellence</h3>
+        <p>We pursue academic excellence and continuous improvement in all aspects of our educational endeavors.</p>
+      </div>
+      <div class="value-box">
+        <h3>🤝 Integrity</h3>
+        <p>We uphold honesty, accountability, and ethical conduct in everything we do and teach our students to do the same.</p>
+      </div>
+      <div class="value-box">
+        <h3>🌍 Community</h3>
+        <p>We foster a sense of belonging, cooperation, and mutual respect among all members of our school community.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="content-section">
+    <h2>🏢 Our Facilities</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>📚 Library & Learning Center</h3>
+        <p>Our modern library houses thousands of books, digital resources, and study areas equipped with computers for research and learning.</p>
+      </div>
+      <div class="about-card">
+        <h3>🧪 Science Laboratories</h3>
+        <p>State-of-the-art laboratories equipped with modern apparatus for biology, chemistry, and physics experiments.</p>
+      </div>
+      <div class="about-card">
+        <h3>💻 Computer Labs</h3>
+        <p>Well-equipped computer rooms with high-speed internet to teach digital literacy and information technology skills.</p>
+      </div>
+      <div class="about-card">
+        <h3>🎮 Sports & Recreation</h3>
+        <p>Comprehensive sports facilities including fields for soccer, basketball courts, volleyball courts, and a swimming pool.</p>
+      </div>
+      <div class="about-card">
+        <h3>🎨 Creative Arts Spaces</h3>
+        <p>Dedicated spaces for music, drama, and visual arts where students can express their creativity and talent.</p>
+      </div>
+      <div class="about-card">
+        <h3>🍽️ Dining Hall</h3>
+        <p>Modern cafeteria providing nutritious meals prepared by professional chefs with dietary considerations for all students.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Team -->
+  <section class="content-section">
+    <h2>👔 Our Leadership Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <h3>Dr. Samuel Kipchoge</h3>
+        <p class="title">Principal</p>
+        <p>25 years of experience in educational leadership and curriculum development.</p>
+      </div>
+      <div class="team-member">
+        <h3>Mrs. Grace Mwangi</h3>
+        <p class="title">Deputy Principal - Academics</p>
+        <p>Leading academic programs and ensuring teaching excellence across all subjects.</p>
+      </div>
+      <div class="team-member">
+        <h3>Mr. David Omondi</h3>
+        <p class="title">Deputy Principal - Pastoral Care</p>
+        <p>Overseeing student welfare, discipline, and spiritual development programs.</p>
+      </div>
+      <div class="team-member">
+        <h3>Mrs. Jane Kariuki</h3>
+        <p class="title">Head of Academics</p>
+        <p>Coordinating curriculum, examinations, and academic achievement strategies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- School History Timeline -->
+  <section class="content-section">
+    <h2>📅 Our Journey</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="content">
+          <h4>2008 - Foundation</h4>
+          <p>Tassia School was established with 150 students and a vision for quality Christian education.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="content">
+          <h4>2012 - Expansion</h4>
+          <p>Built new wings and expanded facilities to accommodate growing student population to 400+ students.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="content">
+          <h4>2016 - Modernization</h4>
+          <p>Introduced computer labs, upgraded science facilities, and launched digital learning initiatives.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="content">
+          <h4>2020 - Recognition</h4>
+          <p>Achieved 98% pass rate and received recognition as one of the top schools in the region.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="content">
+          <h4>2024 - Present</h4>
+          <p>Serving 1000+ students with 60+ qualified educators and expanding international partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="content-section">
+    <h2>🏆 Our Achievements</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Academic Excellence</h3>
+        <p>Consistently achieved 98% pass rate in national examinations over the past 5 years.</p>
+      </div>
+      <div class="about-card">
+        <h3>Sports Championships</h3>
+        <p>Multiple wins in regional and national sports competitions in football, volleyball, and athletics.</p>
+      </div>
+      <div class="about-card">
+        <h3>Debate & Speech</h3>
+        <p>Our students have won numerous awards in national debate and public speaking competitions.</p>
+      </div>
+      <div class="about-card">
+        <h3>Community Service</h3>
+        <p>Recognized for outstanding community service initiatives and charitable programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Sammykyalloh. All Rights Reserved.</div>
+</body>
+</html>

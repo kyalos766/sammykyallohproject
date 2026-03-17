@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: box-shadow 0.3s ease;
+    }
+    header:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .logo img { 
+      height: 70px; 
+      width: auto; 
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover img { 
+      transform: scale(1.05);
+    }
+
+    /* Mobile Menu Toggle - Visible always for menu toggle */
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      padding: 5px;
+    }
+
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+        padding: 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+
+      nav a {
+        display: block;
+        padding: 1rem 1.5rem;
+        text-align: left;
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: linear-gradient(135deg, #660000 0%, #440000 100%);
+        width: 100%;
+        box-shadow: none;
+      }
+
+      .dropdown:hover .dropdown-menu,
+      .dropdown.active .dropdown-menu {
+        display: flex;
+      }
+
+      .dropdown > a::after {
+        content: '\25BC';
+        font-size: 0.7rem;
+        margin-left: 0.5rem;
+      }
+    }
+
+    /* Navigation - Hidden by default, shown on menu click */
+    nav ul {
+      list-style: none;
+      display: none;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav ul.active {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      padding: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 99;
+    }
+    nav a { 
+      color: white; 
+      text-decoration: none; 
+      font-weight: 600; 
+      transition: all 0.3s ease;
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+    nav a:hover { 
+      color: #66b2ff;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #66b2ff;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background: linear-gradient(135deg, #990000 0%, #660000 100%);
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      min-width: 150px;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu li {
+      width: 100%;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-menu li:last-child a {
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: #cc0000;
+      color: white;
+      padding-left: 1.5rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      position: relative;
+      min-height: 600px;
+      overflow: hidden;
+    }
+    
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      animation: slideImages 12s ease-in-out infinite;
+    }
+    
+    @keyframes slideImages {
+      0% {
+        opacity: 0.7;
+      }
+      25% {
+        opacity: 0.7;
+      }
+      26% {
+        opacity: 0;
+      }
+      27% {
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 0.7;
+      }
+      51% {
+        opacity: 0;
+      }
+      52% {
+        opacity: 0.7;
+      }
+      75% {
+        opacity: 0.7;
+      }
+      76% {
+        opacity: 0;
+      }
+      77% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 0.7;
+      }
+    }
+    
+    .hero-text {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      padding: 3rem 2rem;
+      max-width: 600px;
+      margin: 0;
+    }
+    .hero-text h1 { 
+      margin-bottom: 1rem; 
+      font-size: 3.5rem; 
+      color: white; 
+      font-weight: 700;
+      letter-spacing: -1px;
+      display: inline-block;
+      transform-origin: top center;
+      animation: swing 2s ease-in-out infinite, glitter 1.5s ease-in-out infinite;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+    }
+    .hero-text p { 
+      margin-bottom: 1rem; 
+      font-size: 1.3rem; 
+      color: white;
+      line-height: 1.7;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .motto {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffeb3b;
+      border-bottom: 3px solid #ffeb3b;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .hero .btn {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+    }
+    .hero-image {
+      flex: 1 1 250px;
+      text-align: center;
+    }
+
+    @keyframes slideInImage {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes swing {
+      0% {
+        transform: rotateZ(0deg);
+      }
+      25% {
+        transform: rotateZ(5deg);
+      }
+      50% {
+        transform: rotateZ(0deg);
+      }
+      75% {
+        transform: rotateZ(-5deg);
+      }
+      100% {
+        transform: rotateZ(0deg);
+      }
+    }
+
+    @keyframes glitter {
+      0% {
+        text-shadow: 
+          0 0 10px #ff0000,
+          5px 5px 20px #ff6600,
+          -5px 5px 20px #ffcc00,
+          10px -5px 15px #ff0000,
+          -10px -5px 15px #ff3300;
+      }
+      25% {
+        text-shadow: 
+          0 0 20px #ff6600,
+          -5px 5px 25px #ffcc00,
+          5px -5px 25px #ff0000,
+          -10px 0 20px #ff3300,
+          10px 10px 15px #ff6600;
+      }
+      50% {
+        text-shadow: 
+          0 0 15px #ffcc00,
+          10px 5px 20px #ff0000,
+          -10px 5px 20px #ff6600,
+          0 -10px 25px #ff3300,
+          5px 10px 15px #ff0000;
+      }
+      75% {
+        text-shadow: 
+          0 0 20px #ff0000,
+          -10px -5px 20px #ff6600,
+          10px 5px 25px #ffcc00,
+          5px -10px 15px #ff0000,
+          -5px 10px 20px #ff3300;
+      }
+      100% {
+        text-shadow: 
+          0 0 10px #ff0000,
+          5px 5px 20px #ff6600,
+          -5px 5px 20px #ffcc00,
+          10px -5px 15px #ff0000,
+          -10px -5px 15px #ff3300;
+      }
+    }
+
+    @keyframes rotateBorder {
+      0% {
+        border-color: #cc0000;
+        box-shadow: inset 0 0 0 3px #cc0000;
+      }
+      25% {
+        border-color: #ff3300;
+        box-shadow: inset 0 0 0 3px #ff3300;
+      }
+      50% {
+        border-color: #ff6600;
+        box-shadow: inset 0 0 0 3px #ff6600;
+      }
+      75% {
+        border-color: #ffcc00;
+        box-shadow: inset 0 0 0 3px #ffcc00;
+      }
+      100% {
+        border-color: #cc0000;
+        box-shadow: inset 0 0 0 3px #cc0000;
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    .btn:hover { 
+      background: #66b2ff; 
+      color: #333; 
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+
+    .section-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 2px solid #ddd;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+    }
+
+    .section-nav a:hover {
+      background: #66b2ff;
+      color: #333;
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+
+    /* About section */
+    .about {
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+      text-align: center;
+    }
+    .about h2 {
+      color: #cc0000;
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    .about p {
+      font-size: 1.05rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 3rem 2rem;
+      background: #fff;
+      gap: 2rem;
+    }
+    .feature-box {
+      background: #e6f2ff;
+      padding: 2rem;
+      flex: 1 1 250px;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #cc0000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .feature-box:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-color: #66b2ff;
+    }
+    .feature-box h3 { color: #cc0000; margin-bottom: 0.75rem; font-size: 1.3rem; font-weight: 600; }
+    .feature-box p { color: #666; font-size: 0.95rem; }
+
+    /* Admissions form styling */
+    .admissions-form {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+    .admissions-form input,
+    .admissions-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .admissions-form input:focus,
+    .admissions-form textarea:focus {
+      outline: none;
+      border-color: #cc0000;
+      box-shadow: 0 0 8px rgba(204, 0, 0, 0.2);
+    }
+    .admissions-form button {
+      width: 100%;
+      padding: 0.85rem;
+      background: #cc0000;
+      color: white;
+      border: 2px solid #cc0000;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+    }
+    .admissions-form button:hover {
+      background: #66b2ff;
+      color: #333;
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+
+    .gallery-news {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 3rem 2rem;
+      gap: 2rem;
+    }
+    .gallery, .news { flex: 1 1 300px; }
+    .gallery h2, .news h2 { 
+      color: #cc0000; 
+      margin-bottom: 2rem; 
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .photo-grid a {
+      flex: 1 1 calc(33.333% - 1rem);
+      min-width: 200px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 2px solid #cc0000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .photo-grid a:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      border-color: #66b2ff;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .photo-grid img:hover { transform: scale(1.08); }
+
+    .news ul {
+      list-style: none;
+    }
+    .news li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ddd;
+      color: #555;
+    }
+    .news li:last-child { border-bottom: none; }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .logo img {
+        height: 60px;
+      }
+
+      nav ul {
+        gap: 0;
+        justify-content: flex-start;
+        align-items: stretch;
+      }
+
+      .hero {
+        padding: 2rem 1rem;
+        min-height: 450px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        margin-right: 0;
+        margin-bottom: 0;
+        padding: 1.5rem 1rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+        text-align: center;
+      }
+
+      .motto {
+        font-size: 1.3rem;
+        text-align: center;
+      }
+
+      .hero .btn {
+        display: block;
+        width: 100%;
+        max-width: 250px;
+        margin: 1.5rem auto 0;
+        text-align: center;
+      }
+
+      .section-nav {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.5rem 1rem;
+      }
+
+      .section-nav a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .about {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+      }
+
+      .about h2 {
+        font-size: 1.8rem;
+        text-align: center;
+      }
+
+      .about p {
+        text-align: left;
+        padding: 0 0.5rem;
+      }
+
+      .features {
+        padding: 2rem 1rem;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .feature-box {
+        flex: 1 1 100%;
+        text-align: center;
+        margin-bottom: 0;
+      }
+
+      .gallery-news {
+        flex-direction: column;
+        padding: 2rem 1rem;
+        gap: 2.5rem;
+      }
+
+      .gallery, .news {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+
+      .gallery h2, .news h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .photo-grid a {
+        flex: 1 1 100%;
+        min-width: unset;
+      }
+
+      .news ul {
+        text-align: left;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+
+      footer .contact,
+      footer .social,
+      footer .info {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+
+      footer h3 {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .copyright {
+        font-size: 0.7rem;
+        text-align: center;
+        padding: 1rem 0.5rem;
+      }
+
+      .hero-modal-header {
+        min-height: 200px;
+      }
+
+      .hero-modal-header-text h2 {
+        font-size: 1.6rem;
+      }
+
+      .hero-modal-text {
+        padding: 1.5rem 1rem;
+        text-align: left;
+      }
+
+      .hero-modal-close {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      .lightbox {
+        padding: 1rem;
+      }
+
+      .close, .prev, .next {
+        font-size: 2rem;
+        padding: 0.5rem 0.75rem;
+      }
+
+      .close {
+        top: 10px;
+        right: 15px;
+      }
+
+      .prev {
+        left: 10px;
+      }
+
+      .next {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0.75rem;
+        gap: 0.75rem;
+      }
+
+      .logo img {
+        height: 50px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      nav a {
+        padding: 0.85rem 1rem;
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 1.5rem 0.75rem;
+        min-height: 380px;
+      }
+
+      .hero-text {
+        padding: 1rem 0.75rem;
+      }
+
+      .hero-text h1 {
+        font-size: 1.6rem;
+        line-height: 1.3;
+      }
+
+      .hero-text p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .motto {
+        font-size: 1.1rem;
+        padding-bottom: 0.4rem;
+        border-bottom-width: 2px;
+      }
+
+      .hero .btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+      }
+
+      .section-nav {
+        padding: 1.25rem 0.75rem;
+        gap: 0.6rem;
+      }
+
+      .about {
+        padding: 2rem 1rem;
+      }
+
+      .about h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .about p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .features {
+        padding: 1.5rem 0.75rem;
+        gap: 1rem;
+      }
+
+      .feature-box {
+        padding: 1.25rem;
+      }
+
+      .feature-box h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .feature-box p {
+        font-size: 0.85rem;
+      }
+
+      .gallery-news {
+        padding: 1.5rem 0.75rem;
+        gap: 2rem;
+      }
+
+      .gallery h2, .news h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .photo-grid img {
+        height: 120px;
+      }
+
+      .news li {
+        padding: 0.6rem 0;
+        font-size: 0.9rem;
+      }
+
+      footer {
+        padding: 1.5rem 0.75rem;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      footer h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      footer p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      footer .contact,
+      footer .social,
+      footer .info {
+        padding: 0.5rem 0;
+      }
+
+      .copyright {
+        font-size: 0.6rem;
+        padding: 0.75rem 0.5rem;
+      }
+
+      .hero-modal-header {
+        min-height: 150px;
+      }
+
+      .hero-modal-image {
+        height: 200px;
+      }
+
+      .hero-modal-header-text {
+        padding: 1rem 0.75rem;
+      }
+
+      .hero-modal-header-text h2 {
+        font-size: 1.4rem;
+      }
+
+      .header-motto {
+        font-size: 1rem;
+      }
+
+      .hero-modal-text {
+        padding: 1.25rem 0.75rem;
+      }
+
+      .hero-modal-text h2 {
+        font-size: 1.4rem;
+        text-align: center;
+      }
+
+      .hero-modal-text p {
+        font-size: 0.9rem;
+        text-align: left;
+      }
+
+      .lightbox img {
+        max-width: 95%;
+        max-height: 70vh;
+      }
+    }
+
+    footer {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 3rem;
+      margin-top: 3rem;
+      border: 4px solid #cc0000;
+      border-radius: 8px;
+      animation: rotateBorder 4s linear infinite;
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%), linear-gradient(90deg, #cc0000 25%, transparent 25%, transparent 75%, #cc0000 75%, #cc0000);
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      position: relative;
+      z-index: 50;
+    }
+    footer h3 {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #f0f0f0;
+    }
+    footer p { 
+      font-size: 0.95rem; 
+      line-height: 1.9;
+      color: #f0f0f0;
+    }
+    footer .contact, footer .social, footer .info { flex: 1 1 200px; }
+    .copyright { 
+      position: sticky;
+      bottom: 0;
+      z-index: 99;
+      font-size: 0.7rem; 
+      text-align: center; 
+      padding-top: 1rem; 
+      border-top: 1px solid rgba(255,255,255,0.1); 
+      margin-top: 1rem; 
+      opacity: 0.8;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border: 4px solid white;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lightbox:target { display: flex; }
+
+    .close, .prev, .next {
+      position: absolute;
+      font-size: 2.5rem;
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+    }
+
+    /* Hero Modal Styles */
+    .hero-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .hero-modal.active {
+      display: flex;
+    }
+
+    .hero-modal-content {
+      background: white;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-modal-image {
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+    }
+
+    .hero-modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-modal-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      max-height: 380px;
+      min-height: 300px;
+    }
+
+    .hero-modal-header .hero-modal-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-modal-header-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+    }
+
+    .hero-modal-header-text h2 {
+      font-size: 2.8rem;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .header-motto {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffeb3b;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-modal-text {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .hero-modal-text h2 {
+      font-size: 2.2rem;
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-modal-text p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-modal-close {
+      background: #cc0000;
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .hero-modal-close:hover {
+      background: #66b2ff;
+      color: #333;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+
+    .close, .prev, .next {
+      transition: all 0.3s ease;
+      background: rgba(0,0,0,0.3);
+      border-radius: 6px;
+    }
+    .close { top: 20px; right: 30px; }
+    .prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .next { right: 20px; top: 50%; transform: translateY(-50%); }
+    .close:hover, .prev:hover, .next:hover { 
+      color: #66b2ff;
+      background: rgba(0,0,0,0.5);
+      transform: scale(1.1);
+    }
+
+    /* Falling Hearts Animation */
+    .falling-hearts {
+      position: fixed;
+      top: -50px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.6;
+      animation: fall linear infinite;
+      bottom: 100vh;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+      }
+
+      nav li {
+        width: 100%;
+      }
+
+      nav a {
+        display: block;
+        padding: 0.75rem 1rem;
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: linear-gradient(135deg, #660000 0%, #440000 100%);
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 400px;
+        padding: 2rem 1rem;
+      }
+
+      .hero-text {
+        padding: 2rem 1rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+
+      .motto {
+        font-size: 1.2rem;
+      }
+
+      .hero .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .section-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .section-nav a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .about {
+        padding: 2rem 1rem;
+      }
+
+      .about h2 {
+        font-size: 1.8rem;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .feature-box {
+        margin: 0;
+      }
+
+      .hero-modal-header {
+        min-height: 200px;
+        max-height: 300px;
+      }
+
+      .hero-modal-header-text {
+        padding: 1.5rem;
+      }
+
+      .hero-modal-header-text h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero-modal-text {
+        padding: 1.5rem 1rem;
+      }
+
+      .hero-modal-text p {
+        font-size: 1rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+        padding: 2rem 1rem;
+      }
+
+      .copyright {
+        padding: 1rem;
+        font-size: 0.65rem;
+      }
+
+      .info-boxes {
+        grid-template-columns: 1fr;
+      }
+
+      .requirements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-header {
+        padding: 2rem 1rem;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo img {
+        height: 50px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-text p {
+        font-size: 0.95rem;
+      }
+
+      .motto {
+        font-size: 1rem;
+      }
+
+      .hero .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .hero-modal-header {
+        min-height: 150px;
+      }
+
+      .hero-modal-image {
+        height: 250px;
+      }
+
+      .hero-modal-header-text h2 {
+        font-size: 1.5rem;
+      }
+
+      .header-motto {
+        font-size: 1.2rem;
+      }
+
+      .about h2 {
+        font-size: 1.5rem;
+      }
+
+      .feature-box h3 {
+        font-size: 1.2rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .requirements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-header {
+        padding: 1.5rem 1rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+
+      footer {
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+      }
+
+      footer h3 {
+        font-size: 1rem;
+      }
+
+      footer p {
+        font-size: 0.9rem;
+      }
+
+      .copyright {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+  <script>
+    function toggleForm() {
+      const form = document.querySelector('.admissions-form');
+      form.style.display = form.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Falling Hearts Animation
+    function createFallingHearts() {
+      const container = document.querySelector('.falling-hearts');
+      if (!container) return;
+      
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        heart.style.animationDelay = Math.random() * 0.5 + 's';
+        container.appendChild(heart);
+        
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+      
+      // Create hearts at intervals
+      setInterval(createHeart, 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', createFallingHearts);
+  </script>
+</head>
+<body>
+  <!-- Falling Hearts Container -->
+  <div class="falling-hearts"></div>
+
+  <header>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <a href="academics.html">Academics</a>
+          <ul class="dropdown-menu">
+            <li><a href="academics.html#program">Our Program</a></li>
+            <li><a href="academics.html#levels">Academic Levels</a></li>
+            <li><a href="academics.html#subjects">Core Subjects</a></li>
+            <li><a href="academics.html#approach">Teaching Approach</a></li>
+            <li><a href="academics.html#achievements">Achievements</a></li>
+            <li><a href="academics.html#enrichment">Enrichment Programs</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="admissions.html">Admissions</a>
+          <ul class="dropdown-menu">
+            <li><a href="admissions.html#apply">Apply to Tassia</a></li>
+            <li><a href="admissions.html#requirements">Requirements</a></li>
+            <li><a href="admissions.html#timeline">Timeline</a></li>
+            <li><a href="admissions.html#fees">School Fees</a></li>
+            <li><a href="admissions.html#form">Application Form</a></li>
+            <li><a href="admissions.html#faq">FAQ</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="news.html">News & Events</a>
+          <ul class="dropdown-menu">
+            <li><a href="news.html#latest-news">Latest News</a></li>
+            <li><a href="news.html#events">Upcoming Events</a></li>
+            <li><a href="news.html#calendar">Academic Calendar</a></li>
+            <li><a href="news.html#programs">Featured Programs</a></li>
+            <li><a href="news.html#subscribe">Subscribe</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="contact.html">Contact</a>
+          <ul class="dropdown-menu">
+            <li><a href="contact.html#contact-info">Contact Information</a></li>
+            <li><a href="contact.html#quick-contact">Quick Contact Options</a></li>
+            <li><a href="contact.html#hours">School Hours</a></li>
+            <li><a href="contact.html#departments">Departments</a></li>
+            <li><a href="contact.html#location">Our Location</a></li>
+            <li><a href="contact.html#contact-faq">FAQ</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-image">
+      <img id="heroCarouselImage" src="mainschool.png" alt="Tassia School" />
+    </div>
+    <div class="hero-text">
+      <h1>Welcome to Tassia School</h1>
+      <p class="motto">Quest For Quality</p>
+      <p>Excellence in Education with Christian Values</p>
+      <a href="#" class="btn" onclick="openHeroModal(event)">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Hero Modal -->
+  <div id="heroModal" class="hero-modal">
+    <div class="hero-modal-content">
+      <div class="hero-modal-header">
+        <div class="hero-modal-image">
+          <img src="hero.png" alt="Tassia School Hero Image" />
+        </div>
+        <div class="hero-modal-header-text">
+          <h2>Welcome to Tassia School</h2>
+          <p class="header-motto">Quest For Quality</p>
+        </div>
+      </div>
+      <div class="hero-modal-text">
+        <p>Tassia School is a premier educational institution dedicated to nurturing young minds through a comprehensive, rigorous academic curriculum designed to challenge and inspire our students.</p>
+        <p>We emphasize critical thinking, problem-solving, and practical application of knowledge, all within a supportive Christian environment. Our educators are highly qualified professionals committed to fostering intellectual growth, moral development, and academic excellence.</p>
+        <p>With our proven track record of 98% exam success rates and consistently achieved A and B grades in national exams, we prepare students not just for academic success, but for meaningful contributions to society.</p>
+        <button class="hero-modal-close" onclick="closeHeroModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brief About Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>Tassia School nurtures young minds through quality education and Christian values. We are committed to developing well-rounded individuals prepared for success.</p>
+  </section>
+
+  <section class="features" id="academics">
+    <div class="feature-box" id="admissions" onclick="toggleForm()">
+      <h3>📋 Admissions</h3>
+      <p>Join our school community</p>
+      <form class="admissions-form">
+        <input type="text" placeholder="Parent/Guardian Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="text" placeholder="Child's Grade" required>
+        <textarea placeholder="Message" rows="3"></textarea>
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+    <div class="feature-box" id="timetable">
+      <h3>⏰ Timetable</h3>
+      <p>School hours: 7:30 AM - 3:30 PM<br>Monday - Friday</p>
+    </div>
+    <div class="feature-box" id="announcements">
+      <h3>📢 Announcements</h3>
+      <p>Check back for latest school announcements and updates</p>
+    </div>
+    <div class="section-nav">
+      <a href="#home">↑ Back to Top</a>
+      <a href="index.html">🏠 Home</a>
+    </div>
+  </section>
+
+  <section class="gallery-news" id="news">
+    <div class="gallery">
+      <h2>📸 Photo Gallery</h2>
+      <div class="photo-grid">
+        <a href="#img1"><img src="school1.png" alt="School Event 1"></a>
+        <a href="#img2"><img src="school2.png" alt="School Event 2"></a>
+        <a href="#img3"><img src="school3.png" alt="School Event 3"></a>
+        <a href="#img4"><img src="school4.png" alt="School Event 4"></a>
+        <a href="#img5"><img src="school5.png" alt="School Event 5"></a>
+        <a href="#img6"><img src="school6.png" alt="School Event 6"></a>
+      </div>
+    </div>
+    <div class="news">
+      <h2>📰 Latest News</h2>
+      <ul>
+        <li><strong>School Reopens:</strong> Jan 8, 2026</li>
+        <li><strong>New Library:</strong> Inaugurated last month</li>
+        <li><strong>Sports Day:</strong> Monthly highlights published</li>
+        <li><strong>Academic Excellence:</strong> 98% pass rate achieved</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lightbox popups with navigation -->
+  <div id="img1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img6" class="prev">&#10094;</a>
+    <img src="school1.png" alt="School Event 1">
+    <a href="#img2" class="next">&#10095;</a>
+  </div>
+  <div id="img2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img1" class="prev">&#10094;</a>
+    <img src="school2.png" alt="School Event 2">
+    <a href="#img3" class="next">&#10095;</a>
+  </div>
+  <div id="img3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img2" class="prev">&#10094;</a>
+    <img src="school3.png" alt="School Event 3">
+    <a href="#img4" class="next">&#10095;</a>
+  </div>
+  <div id="img4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img3" class="prev">&#10094;</a>
+    <img src="school4.png" alt="School Event 4">
+    <a href="#img5" class="next">&#10095;</a>
+  </div>
+  <div id="img5" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img4" class="prev">&#10094;</a>
+    <img src="school5.png" alt="School Event 5">
+    <a href="#img6" class="next">&#10095;</a>
+  </div>
+  <div id="img6" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#img5" class="prev">&#10094;</a>
+    <img src="school6.png" alt="School Event 6">
+    <a href="#img1" class="next">&#10095;</a>
+  </div>
+
+  <footer id="contact">
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Sammykyalloh. All Rights Reserved.</div>
+  
+  <script>
+    // Hero Image Carousel
+    const heroImages = ['mainschool.png', 'school1.png', 'school2.png', 'school3.png'];
+    let currentImageIndex = 0;
+
+    function rotateHeroImage() {
+      const heroImg = document.getElementById('heroCarouselImage');
+      if (heroImg) {
+        currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+        
+        // Fade out
+        heroImg.style.opacity = '0';
+        
+        setTimeout(() => {
+          heroImg.src = heroImages[currentImageIndex];
+          // Fade in
+          heroImg.style.opacity = '0.7';
+        }, 300);
+      }
+    }
+
+    // Change image every 3 seconds
+    setInterval(rotateHeroImage, 3000);
+
+    // Hero Modal Functions
+    function openHeroModal(event) {
+      event.preventDefault();
+      document.getElementById('heroModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHeroModal() {
+      document.getElementById('heroModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside the content
+    document.getElementById('heroModal').addEventListener('click', function(event) {
+      if (event.target === this) {
+        closeHeroModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeHeroModal();
+      }
+    });
+  </script>
+  <script>
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      const navMenu = document.getElementById('nav-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      navMenu.classList.toggle('active');
+      menuToggle.classList.toggle('active');
+    }
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('#nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        const navMenu = document.getElementById('nav-menu');
+        const menuToggle = document.querySelector('.menu-toggle');
+        if (window.innerWidth <= 768) {
+          navMenu.classList.remove('active');
+          menuToggle.classList.remove('active');
+        }
+      });
+    });
+
+    // Handle dropdown on mobile
+    document.querySelectorAll('.dropdown > a').forEach(dropdownLink => {
+      dropdownLink.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          this.parentElement.classList.toggle('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

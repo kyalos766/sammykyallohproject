@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics - Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo img { height: 65px; width: auto; }
+    nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; padding-bottom: 0.25rem; }
+    nav a:hover { color: #66b2ff; }
+    
+    .section-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 2px solid #ddd;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+    }
+
+    .section-nav a:hover {
+      background: #66b2ff;
+      color: #333;
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background: linear-gradient(135deg, #990000 0%, #660000 100%);
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      min-width: 150px;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu li {
+      width: 100%;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-menu li:last-child a {
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: #cc0000;
+      color: white;
+      padding-left: 1.5rem;
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .page-header h1 { font-size: 2.8rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -1px; }
+    .page-header p { font-size: 1.1rem; opacity: 0.95; font-weight: 500; }
+
+    .content-section {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      margin: 2rem 0;
+    }
+    .content-section h2 {
+      color: #cc0000;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #66b2ff;
+      padding-bottom: 0.5rem;
+    }
+    .content-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .subject-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 5px solid #cc0000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .subject-card:hover { 
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-left-color: #66b2ff;
+    }
+    .subject-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .subject-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    .subject-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .subject-card li {
+      color: #666;
+      padding: 0.3rem 0;
+      font-size: 0.9rem;
+    }
+    .subject-card li:before {
+      content: "✓ ";
+      color: #cc0000;
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .level-card {
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      padding: 2.5rem;
+      border-radius: 10px;
+      border: 2px solid #cc0000;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .level-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-color: #66b2ff;
+    }
+    .level-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .level-card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .level-card .grades {
+      background: white;
+      padding: 1rem;
+      border-radius: 4px;
+      color: #cc0000;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .feature-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      border-top: 4px solid #cc0000;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-top-color: #66b2ff;
+    }
+    .feature-box h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .feature-box p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-box .number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .stat-box p {
+      color: #f0f0f0;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    footer h3 { margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    footer p { font-size: 0.95rem; line-height: 1.9; }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; }
+      .page-header h1 { font-size: 2rem; }
+      .content-section { padding: 2rem 1rem; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .requirement-card { margin-bottom: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .page-header { padding: 1.5rem 1rem; }
+      .page-header h1 { font-size: 1.6rem; }
+      .page-header p { font-size: 0.95rem; }
+      .content-section { padding: 1.5rem 0.75rem; }
+      .content-section h2 { font-size: 1.5rem; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <a href="academics.html">Academics</a>
+          <ul class="dropdown-menu">
+            <li><a href="#program">Our Program</a></li>
+            <li><a href="#levels">Academic Levels</a></li>
+            <li><a href="#subjects">Core Subjects</a></li>
+            <li><a href="#approach">Teaching Approach</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#enrichment">Enrichment Programs</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="admissions.html">Admissions</a>
+          <ul class="dropdown-menu">
+            <li><a href="admissions.html#apply">Apply to Tassia</a></li>
+            <li><a href="admissions.html#requirements">Requirements</a></li>
+            <li><a href="admissions.html#timeline">Timeline</a></li>
+            <li><a href="admissions.html#fees">School Fees</a></li>
+            <li><a href="admissions.html#form">Application Form</a></li>
+            <li><a href="admissions.html#faq">FAQ</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="news.html">News & Events</a>
+          <ul class="dropdown-menu">
+            <li><a href="news.html#latest-news">Latest News</a></li>
+            <li><a href="news.html#events">Upcoming Events</a></li>
+            <li><a href="news.html#calendar">Academic Calendar</a></li>
+            <li><a href="news.html#programs">Featured Programs</a></li>
+            <li><a href="news.html#subscribe">Subscribe</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="contact.html">Contact</a>
+          <ul class="dropdown-menu">
+            <li><a href="contact.html#contact-info">Contact Information</a></li>
+            <li><a href="contact.html#quick-contact">Quick Contact Options</a></li>
+            <li><a href="contact.html#hours">School Hours</a></li>
+            <li><a href="contact.html#departments">Departments</a></li>
+            <li><a href="contact.html#location">Our Location</a></li>
+            <li><a href="contact.html#contact-faq">FAQ</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>Academics</h1>
+    <p>Excellence in Education - Building Scholars and Leaders</p>
+  </div>
+
+  <!-- Academic Overview -->
+  <section class="content-section" id="program">
+    <h2>📚 Our Academic Program</h2>
+    <p>Tassia School provides a comprehensive, rigorous academic curriculum designed to challenge and inspire our students. Our programs emphasize critical thinking, problem-solving, and practical application of knowledge.</p>
+    <p>We follow the Kenyan national curriculum while incorporating international best practices and innovative teaching methodologies. Our educators are highly qualified professionals dedicated to fostering intellectual growth and academic excellence.</p>
+    
+    <div class="stats">
+      <div class="stat-box">
+        <div class="number">98%</div>
+        <p>Pass Rate</p>
+      </div>
+      <div class="stat-box">
+        <div class="number">60+</div>
+        <p>Qualified Teachers</p>
+      </div>
+      <div class="stat-box">
+        <div class="number">1:25</div>
+        <p>Student-Teacher Ratio</p>
+      </div>
+      <div class="stat-box">
+        <div class="number">15+</div>
+        <p>Subjects Offered</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Levels -->
+  <section class="content-section" id="levels">
+    <h2>🎓 Academic Levels</h2>
+    <div class="levels-grid">
+      <div class="level-card">
+        <h3>Primary Section</h3>
+        <p>Foundation building with focus on core subjects and development of essential skills.</p>
+        <div class="grades">Classes 1 - 6</div>
+      </div>
+      <div class="level-card">
+        <h3>Secondary Section</h3>
+        <p>Comprehensive curriculum preparing students for national examinations and higher education.</p>
+        <div class="grades">Forms 1 - 4</div>
+      </div>
+      <div class="level-card">
+        <h3>Post-Secondary</h3>
+        <p>Advanced programs for students pursuing tertiary education and specialized fields.</p>
+        <div class="grades">Upper Sixth</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Subjects -->
+  <section class="content-section" id="subjects">
+    <h2>📖 Core Subjects</h2>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <h3>🔢 Mathematics</h3>
+        <p>From basic arithmetic to advanced calculus, we develop problem-solving skills.</p>
+        <ul>
+          <li>Algebra & Geometry</li>
+          <li>Statistics & Probability</li>
+          <li>Calculus (Form 3-4)</li>
+        </ul>
+      </div>
+      <div class="subject-card">
+        <h3>📚 Languages</h3>
+        <p>English, Kiswahili, and French to enhance communication skills.</p>
+        <ul>
+          <li>English Literature</li>
+          <li>Grammar & Composition</li>
+          <li>French Language</li>
+        </ul>
+      </div>
+      <div class="subject-card">
+        <h3>🧪 Sciences</h3>
+        <p>Physics, Chemistry, and Biology with practical laboratory work.</p>
+        <ul>
+          <li>Physics Experiments</li>
+          <li>Chemistry Practicals</li>
+          <li>Biology Research</li>
+        </ul>
+      </div>
+      <div class="subject-card">
+        <h3>🌍 Social Studies</h3>
+        <p>History, Geography, and Civics for global awareness.</p>
+        <ul>
+          <li>World History</li>
+          <li>Geography & Maps</li>
+          <li>Civics & Values</li>
+        </ul>
+      </div>
+      <div class="subject-card">
+        <h3>💻 Technology</h3>
+        <p>Information Technology and Computer Science for digital literacy.</p>
+        <ul>
+          <li>Computer Programming</li>
+          <li>Digital Literacy</li>
+          <li>IT Applications</li>
+        </ul>
+      </div>
+      <div class="subject-card">
+        <h3>🎨 Creative Arts</h3>
+        <p>Music, Drama, and Visual Arts for creative expression.</p>
+        <ul>
+          <li>Music Theory & Practice</li>
+          <li>Drama & Performance</li>
+          <li>Visual Arts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching Methodology -->
+  <section class="content-section" id="approach">
+    <h2>🎯 Our Teaching Approach</h2>
+    <div class="features-grid">
+      <div class="feature-box">
+        <h3>Student-Centered</h3>
+        <p>Active learning with student engagement and participation at the core of every lesson.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Practical Application</h3>
+        <p>Real-world projects and practical tasks that connect theory to practical application.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Technology Enhanced</h3>
+        <p>Use of modern teaching tools, digital resources, and interactive platforms.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Collaborative Learning</h3>
+        <p>Group projects and peer learning to develop teamwork and communication skills.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Assessment</h3>
+        <p>Regular assessments, feedback, and continuous evaluation for improvement.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Personalized Support</h3>
+        <p>Individual attention and additional support for students who need it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements & Recognition -->
+  <section class="content-section" id="achievements">
+    <h2>🏆 Academic Achievements</h2>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <h3>Exam Results</h3>
+        <p>Consistently achieved A and B grades in national exams with top performers in all subjects.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Science Olympiad</h3>
+        <p>Multiple wins in regional science competitions and innovation challenges.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Debate Competition</h3>
+        <p>Our debate team has won several national and regional debate competitions.</p>
+      </div>
+      <div class="subject-card">
+        <h3>School Ranking</h3>
+        <p>Consistently ranked among the top 20 schools in the region for academic performance.</p>
+      </div>
+      <div class="subject-card">
+        <h3>University Entry</h3>
+        <p>Over 95% of our graduates gain admission to leading universities in Kenya and abroad.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Scholarships</h3>
+        <p>Many students receive merit-based scholarships to top universities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enrichment Programs -->
+  <section class="content-section" id="enrichment">
+    <h2>📖 Enrichment Programs</h2>
+    <p>Beyond the regular curriculum, we offer special programs to broaden student learning:</p>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <h3>Tutorial Classes</h3>
+        <p>Additional support sessions for students needing extra help in specific subjects.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Advanced Placement</h3>
+        <p>Challenging courses for gifted students preparing for advanced studies.</p>
+      </div>
+      <div class="subject-card">
+        <h3>STEM Programs</h3>
+        <p>Science, Technology, Engineering, and Mathematics focused projects and clubs.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Language Programs</h3>
+        <p>English, Kiswahili, and French language development workshops.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Leadership Development</h3>
+        <p>Student leadership training and mentorship programs.</p>
+      </div>
+      <div class="subject-card">
+        <h3>Career Guidance</h3>
+        <p>Professional career counseling and guidance for future education and careers.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-nav">
+    <a href="#program">↑ Back to Top</a>
+    <a href="index.html">🏠 Home</a>
+  </div>
+
+  <footer>
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Sammykyalloh. All Rights Reserved.</div>
+</body>
+</html>

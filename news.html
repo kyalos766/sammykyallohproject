@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Events - Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo img { height: 65px; width: auto; }
+    nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; padding-bottom: 0.25rem; }
+    nav a:hover { color: #66b2ff; }
+    
+    .section-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 2px solid #ddd;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+    }
+
+    .section-nav a:hover {
+      background: #66b2ff;
+      color: #333;
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background: linear-gradient(135deg, #990000 0%, #660000 100%);
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      min-width: 150px;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu li {
+      width: 100%;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-menu li:last-child a {
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: #cc0000;
+      color: white;
+      padding-left: 1.5rem;
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .page-header h1 { font-size: 2.8rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -1px; }
+    .page-header p { font-size: 1.1rem; opacity: 0.95; font-weight: 500; }
+
+    .content-section {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      margin: 2rem 0;
+    }
+    .content-section h2 {
+      color: #cc0000;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #66b2ff;
+      padding-bottom: 0.5rem;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .news-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-top: 4px solid #66b2ff;
+    }
+    .news-card-image {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3.5rem;
+    }
+    .news-card-content {
+      padding: 2rem;
+    }
+    .news-card-date {
+      color: #cc0000;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .news-card h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .news-card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .read-more {
+      color: #cc0000;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .read-more:hover {
+      color: #66b2ff;
+    }
+
+    .events-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    .event-item {
+      padding: 1.5rem;
+      border-left: 4px solid #cc0000;
+      margin-bottom: 1.5rem;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+    .event-item:last-child {
+      margin-bottom: 0;
+    }
+    .event-date {
+      color: #cc0000;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .event-title {
+      color: #333;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .event-desc {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .calendar-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    .term-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .term-card {
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 2px solid #cc0000;
+      text-align: center;
+    }
+    .term-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .term-card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .term-card .dates {
+      background: #cc0000;
+      color: white;
+      padding: 1rem;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .highlight-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      border-top: 3px solid #cc0000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .highlight-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .highlight-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    .highlight-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .highlight-card li {
+      color: #666;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+    .highlight-card li:before {
+      content: "• ";
+      color: #cc0000;
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    footer h3 { margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    footer p { font-size: 0.95rem; line-height: 1.9; }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; }
+      .page-header h1 { font-size: 2rem; }
+      .content-section { padding: 2rem 1rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: 1fr; }
+      .event-item { margin-bottom: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .page-header { padding: 1.5rem 1rem; }
+      .page-header h1 { font-size: 1.6rem; }
+      .content-section { padding: 1.5rem 0.75rem; }
+      .content-section h2 { font-size: 1.4rem; }
+      .photo-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+      .event-item { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <a href="academics.html">Academics</a>
+          <ul class="dropdown-menu">
+            <li><a href="academics.html#program">Our Program</a></li>
+            <li><a href="academics.html#levels">Academic Levels</a></li>
+            <li><a href="academics.html#subjects">Core Subjects</a></li>
+            <li><a href="academics.html#approach">Teaching Approach</a></li>
+            <li><a href="academics.html#achievements">Achievements</a></li>
+            <li><a href="academics.html#enrichment">Enrichment Programs</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="admissions.html">Admissions</a>
+          <ul class="dropdown-menu">
+            <li><a href="admissions.html#apply">Apply to Tassia</a></li>
+            <li><a href="admissions.html#requirements">Requirements</a></li>
+            <li><a href="admissions.html#timeline">Timeline</a></li>
+            <li><a href="admissions.html#fees">School Fees</a></li>
+            <li><a href="admissions.html#form">Application Form</a></li>
+            <li><a href="admissions.html#faq">FAQ</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="news.html">News & Events</a>
+          <ul class="dropdown-menu">
+            <li><a href="#latest-news">Latest News</a></li>
+            <li><a href="#events">Upcoming Events</a></li>
+            <li><a href="#calendar">Academic Calendar</a></li>
+            <li><a href="#programs">Featured Programs</a></li>
+            <li><a href="#subscribe">Subscribe</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="contact.html">Contact</a>
+          <ul class="dropdown-menu">
+            <li><a href="contact.html#contact-info">Contact Information</a></li>
+            <li><a href="contact.html#quick-contact">Quick Contact Options</a></li>
+            <li><a href="contact.html#hours">School Hours</a></li>
+            <li><a href="contact.html#departments">Departments</a></li>
+            <li><a href="contact.html#location">Our Location</a></li>
+            <li><a href="contact.html#contact-faq">FAQ</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>News & Events</h1>
+    <p>Stay Updated with Our Latest Happenings</p>
+  </div>
+
+  <!-- Latest News -->
+  <section class="content-section" id="latest-news">
+    <h2>📰 Latest News</h2>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-image">📚</div>
+        <div class="news-card-content">
+          <div class="news-card-date">January 19, 2026</div>
+          <h3>New Library Wing Inaugurated</h3>
+          <p>The new library wing featuring 5000+ books and digital resources was officially opened. Students now have access to modern learning facilities.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-image">🏆</div>
+        <div class="news-card-content">
+          <div class="news-card-date">January 15, 2026</div>
+          <h3>98% Pass Rate Achieved</h3>
+          <p>Tassia School celebrates another excellent academic year with 98% pass rate in national examinations. Congratulations to all our students!</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-image">⚽</div>
+        <div class="news-card-content">
+          <div class="news-card-date">January 10, 2026</div>
+          <h3>Inter-School Sports Championship</h3>
+          <p>Our school team won the regional inter-school sports championship, clinching titles in football, volleyball, and athletics events.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-image">🎓</div>
+        <div class="news-card-content">
+          <div class="news-card-date">January 8, 2026</div>
+          <h3>School Reopens for New Term</h3>
+          <p>Tassia School officially opens doors for the new school term. Students are excited about new programs and facilities available this year.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-image">🎯</div>
+        <div class="news-card-content">
+          <div class="news-card-date">January 5, 2026</div>
+          <h3>New Academic Programs Launched</h3>
+          <p>Introducing advanced STEM programs and specialized electives. Students can now pursue focused studies in their areas of interest.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-image">🌟</div>
+        <div class="news-card-content">
+          <div class="news-card-date">December 28, 2025</div>
+          <h3>End of Year Celebrations</h3>
+          <p>Tassia School hosted a grand end-of-year celebration recognizing academic and sports achievements. It was a memorable event!</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="content-section" id="events">
+    <h2>📅 Upcoming Events</h2>
+    <div class="events-section">
+      <div class="event-item">
+        <div class="event-date">📍 February 14, 2026</div>
+        <div class="event-title">Valentine's Day Community Service</div>
+        <div class="event-desc">Students engage in community service activities spreading love and helping the less fortunate in our locality.</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 February 28, 2026</div>
+        <div class="event-title">Parents-Teachers Meeting</div>
+        <div class="event-desc">Important meeting between parents and teachers to discuss student progress, challenges, and future goals.</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 March 15, 2026</div>
+        <div class="event-title">Science & Innovation Fair</div>
+        <div class="event-desc">Students showcase science projects and innovations. Open to parents and invited guests. Exciting prizes for top projects!</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 April 1, 2026</div>
+        <div class="event-title">Sports Day</div>
+        <div class="event-desc">Annual inter-house sports competition featuring athletics, games, and team events. Spectacular day of fun and competition.</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 April 20, 2026</div>
+        <div class="event-title">Cultural Festival</div>
+        <div class="event-desc">Celebration of diverse cultures through music, drama, dance, and traditional performances by our talented students.</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 May 10, 2026</div>
+        <div class="event-title">Graduation Ceremony (Form 4)</div>
+        <div class="event-desc">Celebration of our graduating class. Awards ceremony recognizing academic and leadership achievements throughout their school years.</div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">📍 May 25, 2026</div>
+        <div class="event-title">End of Term Prize Giving</div>
+        <div class="event-desc">Recognition and awards for outstanding performers in academics, sports, arts, and leadership throughout the term.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Calendar -->
+  <section class="content-section" id="calendar">
+    <h2>📆 Academic Calendar 2026</h2>
+    <div class="calendar-section">
+      <h3 style="color: #cc0000; margin-bottom: 1.5rem;">School Terms & Holidays</h3>
+      <div class="term-info">
+        <div class="term-card">
+          <h3>Term 1</h3>
+          <p><strong>Start:</strong> January 8, 2026</p>
+          <p><strong>End:</strong> March 27, 2026</p>
+          <p><strong>Duration:</strong> 12 Weeks</p>
+          <div class="dates">80 Teaching Days</div>
+        </div>
+
+        <div class="term-card">
+          <h3>Term 2</h3>
+          <p><strong>Start:</strong> April 13, 2026</p>
+          <p><strong>End:</strong> June 26, 2026</p>
+          <p><strong>Duration:</strong> 11 Weeks</p>
+          <div class="dates">77 Teaching Days</div>
+        </div>
+
+        <div class="term-card">
+          <h3>Term 3</h3>
+          <p><strong>Start:</strong> July 27, 2026</p>
+          <p><strong>End:</strong> October 2, 2026</p>
+          <p><strong>Duration:</strong> 10 Weeks</p>
+          <div class="dates">70 Teaching Days</div>
+        </div>
+
+        <div class="term-card">
+          <h3>Holiday Periods</h3>
+          <p><strong>Easter:</strong> March 28 - April 12</p>
+          <p><strong>Mid-Year:</strong> June 27 - July 26</p>
+          <p><strong>Year-End:</strong> October 3 - December 31</p>
+          <div class="dates">Family Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Programs & Highlights -->
+  <section class="content-section" id="programs">
+    <h2>🌟 Featured Programs & Highlights</h2>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <h3>🎨 Arts & Culture Week</h3>
+        <p>A week celebrating creative expression where students showcase talents in:</p>
+        <ul>
+          <li>Music performances</li>
+          <li>Drama productions</li>
+          <li>Visual arts exhibitions</li>
+          <li>Poetry recitations</li>
+        </ul>
+      </div>
+
+      <div class="highlight-card">
+        <h3>🔬 STEM Excellence Program</h3>
+        <p>Specialized program nurturing science and technology skills through:</p>
+        <ul>
+          <li>Laboratory experiments</li>
+          <li>Coding workshops</li>
+          <li>Robotics club</li>
+          <li>Science competitions</li>
+        </ul>
+      </div>
+
+      <div class="highlight-card">
+        <h3>🌍 Community Service Week</h3>
+        <p>Students engage in meaningful community activities including:</p>
+        <ul>
+          <li>Environmental conservation</li>
+          <li>Healthcare outreach</li>
+          <li>Education support programs</li>
+          <li>Community development projects</li>
+        </ul>
+      </div>
+
+      <div class="highlight-card">
+        <h3>⚽ Inter-House Competitions</h3>
+        <p>Regular competitions promoting teamwork and healthy rivalry:</p>
+        <ul>
+          <li>Sports tournaments</li>
+          <li>Debate competitions</li>
+          <li>Quiz shows</li>
+          <li>Cultural performances</li>
+        </ul>
+      </div>
+
+      <div class="highlight-card">
+        <h3>🎓 Leadership Development</h3>
+        <p>Programs developing future leaders through:</p>
+        <ul>
+          <li>Leadership training</li>
+          <li>Student council roles</li>
+          <li>Mentoring programs</li>
+          <li>Decision-making workshops</li>
+        </ul>
+      </div>
+
+      <div class="highlight-card">
+        <h3>🏆 Excellence Awards</h3>
+        <p>Recognition programs celebrating achievement in:</p>
+        <ul>
+          <li>Academic excellence</li>
+          <li>Sports achievements</li>
+          <li>Creative talents</li>
+          <li>Leadership contributions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Subscription -->
+  <section class="content-section" id="subscribe">
+    <h2>📬 Stay Informed</h2>
+    <p style="text-align: center; margin-bottom: 2rem;">Subscribe to receive updates about news, events, and announcements directly to your email.</p>
+    <form style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="margin-bottom: 1.5rem;">
+        <input type="email" placeholder="Enter your email address" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 0.95rem;">
+      </div>
+      <button type="submit" style="width: 100%; background: #cc0000; color: white; padding: 0.75rem; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.3s;">Subscribe to Updates</button>
+    </form>
+  </section>
+
+  <div class="section-nav">
+    <a href="#latest-news">↑ Back to Top</a>
+    <a href="index.html">🏠 Home</a>
+  </div>
+
+  <footer>
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Sammykyalloh. All Rights Reserved.</div>
+</body>
+</html>

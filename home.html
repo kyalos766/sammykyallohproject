@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background: #cc0000;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo img { height: 60px; width: auto; }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    nav a:hover { color: #66b2ff; }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+    }
+    .hero-text { flex: 1 1 300px; margin-right: 2rem; }
+    .hero-text h1 { margin-bottom: 1rem; font-size: 2.5rem; color: #333; }
+    .hero-text p { margin-bottom: 1rem; font-size: 1rem; }
+    .motto {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #cc0000;
+      border-bottom: 3px solid #66b2ff;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero-image {
+      flex: 1 1 250px;
+      text-align: center;
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 3px solid #cc0000;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: all 0.3s;
+      border: 2px solid #cc0000;
+    }
+    .btn:hover { background: #66b2ff; color: #cc0000; border-color: #66b2ff; }
+
+    .content-section {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      margin: 2rem 0;
+    }
+
+    .content-section h2 {
+      color: #cc0000;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #66b2ff;
+      padding-bottom: 0.5rem;
+    }
+
+    .content-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .highlight-box {
+      flex: 1 1 250px;
+      background: white;
+      padding: 2rem;
+      border-left: 4px solid #cc0000;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .highlight-box h3 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .highlight-box p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .grid-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 2px solid #e6f2ff;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .grid-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .grid-card h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .grid-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .cta-section h2 {
+      color: white;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .cta-section p {
+      color: #f0f0f0;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-white {
+      background: white;
+      color: #cc0000;
+      border: 2px solid white;
+    }
+
+    .btn-white:hover {
+      background: #cc0000;
+      color: white;
+    }
+
+    .gallery-section {
+      padding: 3rem 2rem;
+      background: #ffffff;
+      margin: 2rem 0;
+    }
+
+    .gallery-section h2 {
+      color: #cc0000;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #66b2ff;
+      padding-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .photo-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 250px;
+    }
+
+    .photo-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(204, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .photo-item:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border: 4px solid white;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .lightbox:target { display: flex; }
+
+    .close, .prev, .next {
+      position: absolute;
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close { top: 20px; right: 30px; }
+    .prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    .close:hover, .prev:hover, .next:hover { color: #66b2ff; }
+
+    footer {
+      background: #cc0000;
+      color: white;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 2rem;
+    }
+
+    footer h3 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    footer p { font-size: 0.95rem; line-height: 1.8; }
+    footer .contact, footer .social, footer .info { flex: 1 1 200px; }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; }
+      .hero { padding: 2rem 1rem; }
+      .hero-text, .hero-image { margin-right: 0; }
+      .hero-text h1 { font-size: 2rem; }
+      .content-section { padding: 2rem 1rem; }
+      .highlights { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 { font-size: 1.5rem; }
+      .motto { font-size: 1.2rem; }
+      .content-section h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="news.html">News & Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Welcome to Tassia School</h1>
+      <p class="motto">Quest For Quality</p>
+      <p>Excellence in Education with Christian Values</p>
+      <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #666;">At Tassia School, we believe in nurturing young minds to become leaders of tomorrow.</p>
+    </div>
+    <div class="hero-image">
+      <img src="hero.png" alt="Tassia School Hero Image" />
+      <a href="about.html" class="btn">Explore More</a>
+    </div>
+  </section>
+
+  <!-- Welcome Section -->
+  <section class="content-section">
+    <h2>🎓 Welcome to Our School Community</h2>
+    <p>Tassia School stands as a beacon of educational excellence and Christian values in the heart of Kenya. Since our establishment, we have been committed to providing quality education that transforms lives and shapes future leaders. Our institution combines academic rigor with character development, ensuring that every student grows intellectually, spiritually, and socially.</p>
+    <p>We pride ourselves on creating an inclusive, supportive environment where every student can thrive. With state-of-the-art facilities, dedicated educators, and a comprehensive curriculum, we prepare our students for success in an ever-changing world.</p>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="content-section">
+    <h2>✨ Why Choose Tassia School?</h2>
+    <div class="highlights">
+      <div class="highlight-box">
+        <h3>🏆 Academic Excellence</h3>
+        <p>We maintain a 98% pass rate with consistently outstanding performance in national examinations. Our students excel in science, mathematics, languages, and humanities.</p>
+      </div>
+      <div class="highlight-box">
+        <h3>👨‍🏫 Expert Educators</h3>
+        <p>Our teaching staff comprises qualified professionals with years of experience in their respective fields, committed to personalized student development.</p>
+      </div>
+      <div class="highlight-box">
+        <h3>📚 Comprehensive Curriculum</h3>
+        <p>Beyond academics, we offer co-curricular activities including sports, music, drama, debate, and community service to develop well-rounded individuals.</p>
+      </div>
+      <div class="highlight-box">
+        <h3>💚 Christian Values</h3>
+        <p>We foster spiritual growth and Christian ethics, teaching our students to be ethical, compassionate, and responsible citizens of society.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Offer -->
+  <section class="content-section">
+    <h2>🎯 Our Offerings</h2>
+    <div class="welcome-grid">
+      <div class="grid-card">
+        <h3>Quality Academics</h3>
+        <p>Rigorous curriculum designed to challenge and inspire. We cover all core subjects with specialized electives and STEM programs.</p>
+      </div>
+      <div class="grid-card">
+        <h3>Sports & Recreation</h3>
+        <p>We offer diverse sports programs including soccer, basketball, volleyball, athletics, and swimming to promote physical fitness and teamwork.</p>
+      </div>
+      <div class="grid-card">
+        <h3>Cultural Activities</h3>
+        <p>Music, drama, and debate clubs allow students to express creativity, build confidence, and develop leadership skills.</p>
+      </div>
+      <div class="grid-card">
+        <h3>Technology Integration</h3>
+        <p>Modern computer labs and digital learning resources ensure our students are equipped with 21st-century skills.</p>
+      </div>
+      <div class="grid-card">
+        <h3>Pastoral Care</h3>
+        <p>Dedicated guidance and counseling services support student wellbeing, personal development, and career guidance.</p>
+      </div>
+      <div class="grid-card">
+        <h3>Community Service</h3>
+        <p>Service programs teach students empathy, responsibility, and the importance of giving back to society.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="content-section">
+    <h2>🌟 Our Mission & Vision</h2>
+    <div class="highlights">
+      <div class="highlight-box" style="flex: 1;">
+        <h3>Our Mission</h3>
+        <p>To provide quality, inclusive education that develops morally upright, academically excellent, and socially responsible individuals who contribute positively to society and the global community.</p>
+      </div>
+      <div class="highlight-box" style="flex: 1;">
+        <h3>Our Vision</h3>
+        <p>To be a center of academic excellence and character development, known for producing graduates who lead with integrity, innovate with purpose, and serve with compassion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- School Statistics -->
+  <section class="content-section">
+    <h2>📊 By The Numbers</h2>
+    <div class="welcome-grid">
+      <div class="grid-card">
+        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">1000+</h3>
+        <p>Active Students</p>
+      </div>
+      <div class="grid-card">
+        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">60+</h3>
+        <p>Qualified Educators</p>
+      </div>
+      <div class="grid-card">
+        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">98%</h3>
+        <p>Pass Rate</p>
+      </div>
+      <div class="grid-card">
+        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">15+</h3>
+        <p>Co-curricular Programs</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section class="gallery-section">
+    <h2>📸 Photo Gallery</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 2rem;">Explore moments from our school activities, events, and campus life</p>
+    <div class="photo-grid">
+      <div class="photo-item">
+        <a href="#gal1">
+          <img src="school1.png" alt="School Event 1">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+      <div class="photo-item">
+        <a href="#gal2">
+          <img src="school2.png" alt="School Event 2">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+      <div class="photo-item">
+        <a href="#gal3">
+          <img src="school3.png" alt="School Event 3">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+      <div class="photo-item">
+        <a href="#gal4">
+          <img src="school4.png" alt="School Event 4">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+      <div class="photo-item">
+        <a href="#gal5">
+          <img src="school5.png" alt="School Event 5">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+      <div class="photo-item">
+        <a href="#gal6">
+          <img src="school6.png" alt="School Event 6">
+          <div class="photo-overlay">Click to View</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Gallery -->
+  <div id="gal1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal6" class="prev">&#10094;</a>
+    <img src="school1.png" alt="School Event 1">
+    <a href="#gal2" class="next">&#10095;</a>
+  </div>
+  <div id="gal2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal1" class="prev">&#10094;</a>
+    <img src="school2.png" alt="School Event 2">
+    <a href="#gal3" class="next">&#10095;</a>
+  </div>
+  <div id="gal3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal2" class="prev">&#10094;</a>
+    <img src="school3.png" alt="School Event 3">
+    <a href="#gal4" class="next">&#10095;</a>
+  </div>
+  <div id="gal4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal3" class="prev">&#10094;</a>
+    <img src="school4.png" alt="School Event 4">
+    <a href="#gal5" class="next">&#10095;</a>
+  </div>
+  <div id="gal5" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal4" class="prev">&#10094;</a>
+    <img src="school5.png" alt="School Event 5">
+    <a href="#gal6" class="next">&#10095;</a>
+  </div>
+  <div id="gal6" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <a href="#gal5" class="prev">&#10094;</a>
+    <img src="school6.png" alt="School Event 6">
+    <a href="#gal1" class="next">&#10095;</a>
+  </div>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <h2>Ready to Join Tassia School?</h2>
+    <p>Become part of our vibrant community and experience education that transforms lives.</p>
+    <a href="admissions.html" class="btn btn-white">Apply Now</a>
+  </section>
+
+  <!-- Additional Information -->
+  <section class="content-section">
+    <h2>📍 Our Location & Hours</h2>
+    <div class="highlights">
+      <div class="highlight-box" style="flex: 1;">
+        <h3>School Hours</h3>
+        <p><strong>Monday - Friday:</strong> 7:30 AM - 3:30 PM</p>
+        <p><strong>Saturday:</strong> 8:00 AM - 12:00 PM (Optional activities)</p>
+        <p><strong>Sunday:</strong> Closed</p>
+      </div>
+      <div class="highlight-box" style="flex: 1;">
+        <h3>Contact Information</h3>
+        <p><strong>Phone:</strong> +254 712 345678</p>
+        <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+        <p><strong>Visiting Hours:</strong> By appointment</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

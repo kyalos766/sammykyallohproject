@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Tassia School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo img { height: 65px; width: auto; }
+    nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; padding-bottom: 0.25rem; }
+    nav a:hover { color: #66b2ff; }
+    
+    .section-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 2px solid #ddd;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #cc0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #cc0000;
+      box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+    }
+
+    .section-nav a:hover {
+      background: #66b2ff;
+      color: #333;
+      border-color: #66b2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 178, 255, 0.3);
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background: linear-gradient(135deg, #990000 0%, #660000 100%);
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      min-width: 150px;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu li {
+      width: 100%;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-menu li:last-child a {
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: #cc0000;
+      color: white;
+      padding-left: 1.5rem;
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .page-header h1 { font-size: 2.8rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -1px; }
+    .page-header p { font-size: 1.1rem; opacity: 0.95; font-weight: 500; }
+
+    .content-section {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      margin: 2rem 0;
+    }
+    .content-section h2 {
+      color: #cc0000;
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+      border-bottom: 4px solid #66b2ff;
+      padding-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .form-container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .form-group label {
+      display: block;
+      color: #cc0000;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #cc0000;
+      box-shadow: 0 0 8px rgba(204, 0, 0, 0.2);
+      transform: translateY(-1px);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .submit-btn {
+      background: #cc0000;
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .submit-btn:hover {
+      background: #990000;
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .info-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 4px solid #cc0000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .info-card h3 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .info-card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+    .info-card a {
+      color: #cc0000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .info-card a:hover {
+      color: #66b2ff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .contact-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-top: 3px solid #cc0000;
+    }
+    .contact-item-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item h3 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .contact-item p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .hours-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .hours-card {
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 2px solid #cc0000;
+    }
+    .hours-card h4 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .hours-card p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .departments {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    .departments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .dept-card {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #cc0000;
+    }
+    .dept-card h4 {
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .dept-card p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .dept-card .contact-info {
+      background: white;
+      padding: 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .location-info {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    .location-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .location-map {
+      background: linear-gradient(135deg, #e6f2ff 0%, #ffffff 100%);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 2px solid #cc0000;
+      text-align: center;
+      font-size: 1rem;
+      color: #666;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .location-details h3 {
+      color: #cc0000;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .location-details p {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+      color: white;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    footer h3 { margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    footer p { font-size: 0.95rem; line-height: 1.9; }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; }
+      .page-header h1 { font-size: 2rem; }
+      .content-section { padding: 2rem 1rem; }
+      .contact-main { grid-template-columns: 1fr; }
+      .location-content { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      nav { flex-direction: column; }
+      .hero-content h2 { font-size: 1.4rem; }
+      .contact-form { padding: 1rem; }
+      .form-group { flex-direction: column; }
+      .department-table { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="Tassia School Logo" /></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <a href="academics.html">Academics</a>
+          <ul class="dropdown-menu">
+            <li><a href="academics.html#program">Our Program</a></li>
+            <li><a href="academics.html#levels">Academic Levels</a></li>
+            <li><a href="academics.html#subjects">Core Subjects</a></li>
+            <li><a href="academics.html#approach">Teaching Approach</a></li>
+            <li><a href="academics.html#achievements">Achievements</a></li>
+            <li><a href="academics.html#enrichment">Enrichment Programs</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="admissions.html">Admissions</a>
+          <ul class="dropdown-menu">
+            <li><a href="admissions.html#apply">Apply to Tassia</a></li>
+            <li><a href="admissions.html#requirements">Requirements</a></li>
+            <li><a href="admissions.html#timeline">Timeline</a></li>
+            <li><a href="admissions.html#fees">School Fees</a></li>
+            <li><a href="admissions.html#form">Application Form</a></li>
+            <li><a href="admissions.html#faq">FAQ</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="news.html">News & Events</a>
+          <ul class="dropdown-menu">
+            <li><a href="news.html#latest-news">Latest News</a></li>
+            <li><a href="news.html#events">Upcoming Events</a></li>
+            <li><a href="news.html#calendar">Academic Calendar</a></li>
+            <li><a href="news.html#programs">Featured Programs</a></li>
+            <li><a href="news.html#subscribe">Subscribe</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="contact.html">Contact</a>
+          <ul class="dropdown-menu">
+            <li><a href="#contact-info">Contact Information</a></li>
+            <li><a href="#quick-contact">Quick Contact Options</a></li>
+            <li><a href="#hours">School Hours</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#location">Our Location</a></li>
+            <li><a href="#contact-faq">FAQ</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>Get in Touch with Tassia School</p>
+  </div>
+
+  <!-- Main Contact Section -->
+  <section class="content-section" id="contact-info">
+    <h2>📞 Contact Information</h2>
+    <div class="contact-main">
+      <div class="form-container">
+        <h3 style="color: #cc0000; margin-bottom: 1.5rem;">Send us a Message</h3>
+        <form>
+          <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a subject</option>
+              <option value="admission">Admission Inquiry</option>
+              <option value="academic">Academic Question</option>
+              <option value="event">Event Information</option>
+              <option value="feedback">Feedback/Complaint</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required placeholder="Please type your message here..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <h3>📧 Email Address</h3>
+          <p><a href="mailto:info@tassiaschool.ac.ke">info@tassiaschool.ac.ke</a></p>
+          <p><strong>Admissions:</strong> <a href="mailto:admissions@tassiaschool.ac.ke">admissions@tassiaschool.ac.ke</a></p>
+        </div>
+
+        <div class="info-card">
+          <h3>📱 Phone Numbers</h3>
+          <p><strong>Main Line:</strong> +254 712 345678</p>
+          <p><strong>Admissions:</strong> +254 712 345679</p>
+          <p><strong>Accounts:</strong> +254 712 345680</p>
+        </div>
+
+        <div class="info-card">
+          <h3>🌐 Social Media</h3>
+          <p><strong>Facebook:</strong> Tassia School Kenya</p>
+          <p><strong>Twitter:</strong> @TassiaSchool</p>
+          <p><strong>Instagram:</strong> @tassiaschool</p>
+        </div>
+
+        <div class="info-card">
+          <h3>⏰ Quick Response</h3>
+          <p>We typically respond within 24 hours during business days.</p>
+          <p><strong>Monday - Friday:</strong> 7:30 AM - 3:30 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Contact Options -->
+  <section class="content-section" id="quick-contact">
+    <h2>🎯 Quick Contact Options</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-item-icon">📚</div>
+        <h3>Academics</h3>
+        <p>Questions about curriculum, subjects, or academic programs</p>
+        <p style="margin-top: 1rem; font-weight: bold; color: #cc0000;">academics@tassiaschool.ac.ke</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">📝</div>
+        <h3>Admissions</h3>
+        <p>Application inquiries, enrollment, and admission requirements</p>
+        <p style="margin-top: 1rem; font-weight: bold; color: #cc0000;">admissions@tassiaschool.ac.ke</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">💰</div>
+        <h3>Finance</h3>
+        <p>Fee payments, invoices, and financial aid inquiries</p>
+        <p style="margin-top: 1rem; font-weight: bold; color: #cc0000;">finance@tassiaschool.ac.ke</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">🎯</div>
+        <h3>Student Affairs</h3>
+        <p>Student welfare, conduct, and pastoral care matters</p>
+        <p style="margin-top: 1rem; font-weight: bold; color: #cc0000;">students@tassiaschool.ac.ke</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- School Hours -->
+  <section class="content-section" id="hours">
+    <h2>⏰ School Hours & Visiting Times</h2>
+    <div class="hours-section">
+      <div class="hours-grid">
+        <div class="hours-card">
+          <h4>Regular School Hours</h4>
+          <p><strong>Monday - Friday:</strong></p>
+          <p>7:30 AM - 3:30 PM</p>
+          <p style="margin-top: 0.5rem;"><strong>Saturday:</strong></p>
+          <p>8:00 AM - 12:00 PM</p>
+        </div>
+
+        <div class="hours-card">
+          <h4>Office Hours</h4>
+          <p><strong>Monday - Friday:</strong></p>
+          <p>8:00 AM - 4:00 PM</p>
+          <p style="margin-top: 0.5rem;"><strong>Saturday:</strong></p>
+          <p>8:00 AM - 1:00 PM</p>
+        </div>
+
+        <div class="hours-card">
+          <h4>Visiting Hours</h4>
+          <p><strong>By Appointment Only</strong></p>
+          <p>Contact the office to schedule a visit to our campus</p>
+          <p style="margin-top: 0.5rem; color: #cc0000; font-weight: bold;">+254 712 345678</p>
+        </div>
+
+        <div class="hours-card">
+          <h4>Public Holidays</h4>
+          <p>School closed on all public holidays in Kenya</p>
+          <p style="margin-top: 0.5rem;">For emergencies, call main line</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Departments -->
+  <section class="content-section" id="departments">
+    <h2>🏢 Departments & Contacts</h2>
+    <div class="departments">
+      <div class="departments-grid">
+        <div class="dept-card">
+          <h4>Principal's Office</h4>
+          <p>Leadership and overall school administration</p>
+          <div class="contact-info">
+            <p><strong>Dr. Samuel Kipchoge</strong></p>
+            <p>📧 principal@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345678</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <h4>Academic Department</h4>
+          <p>Curriculum, teaching, and student achievement</p>
+          <div class="contact-info">
+            <p><strong>Mrs. Jane Kariuki</strong></p>
+            <p>📧 academics@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345681</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <h4>Admissions Office</h4>
+          <p>Application processing and enrollment</p>
+          <div class="contact-info">
+            <p><strong>Mr. James Njoroge</strong></p>
+            <p>📧 admissions@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345679</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <h4>Finance Department</h4>
+          <p>Fee management and financial services</p>
+          <div class="contact-info">
+            <p><strong>Mrs. Rose Kamau</strong></p>
+            <p>📧 finance@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345680</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <h4>Student Affairs</h4>
+          <p>Pastoral care and student welfare</p>
+          <div class="contact-info">
+            <p><strong>Mr. David Omondi</strong></p>
+            <p>📧 students@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345682</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <h4>HR & Administration</h4>
+          <p>Human resources and facility management</p>
+          <div class="contact-info">
+            <p><strong>Ms. Anna Kipchoge</strong></p>
+            <p>📧 admin@tassiaschool.ac.ke</p>
+            <p>📱 +254 712 345683</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="content-section" id="location">
+    <h2>📍 Our Location</h2>
+    <div class="location-info">
+      <div class="location-content">
+        <div class="location-map">
+          🗺️ Map of Tassia School Location<br>
+          (Interactive map would be embedded here)
+        </div>
+        <div class="location-details">
+          <h3>School Address</h3>
+          <p><strong>Tassia School</strong></p>
+          <p>Tassia Estate, Nairobi</p>
+          <p>Kenya</p>
+          
+          <h3 style="margin-top: 2rem;">Directions</h3>
+          <p>📍 Located in the heart of Tassia Estate</p>
+          <p>🚗 Easily accessible from major roads</p>
+          <p>🚌 Public transport available</p>
+          <p>🚶 Walking distance from local amenities</p>
+
+          <h3 style="margin-top: 2rem;">Getting Here</h3>
+          <p>Visit our office during business hours or call to arrange a campus tour. We welcome parents and prospective students!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="content-section" id="contact-faq">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #ddd;">
+        <h3 style="color: #cc0000; margin-bottom: 0.5rem;">How can I visit the school?</h3>
+        <p>Please contact our office to schedule a visit. We offer guided tours on weekdays during school hours.</p>
+      </div>
+
+      <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #ddd;">
+        <h3 style="color: #cc0000; margin-bottom: 0.5rem;">What's the best way to reach the admissions office?</h3>
+        <p>You can reach us via email at admissions@tassiaschool.ac.ke or call +254 712 345679. Office hours are Monday-Friday, 8 AM - 4 PM.</p>
+      </div>
+
+      <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #ddd;">
+        <h3 style="color: #cc0000; margin-bottom: 0.5rem;">How quickly will my inquiry be answered?</h3>
+        <p>We aim to respond to all inquiries within 24 hours during business days. For urgent matters, please call directly.</p>
+      </div>
+
+      <div>
+        <h3 style="color: #cc0000; margin-bottom: 0.5rem;">Is there a chat support option?</h3>
+        <p>Currently, we respond via email and phone. You can submit your inquiry using our contact form above.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-nav">
+    <a href="#contact-info">↑ Back to Top</a>
+    <a href="index.html">🏠 Home</a>
+  </div>
+
+  <footer>
+    <div class="contact">
+      <h3>📞 Contact Us</h3>
+      <p><strong>Email:</strong> info@tassiaschool.ac.ke</p>
+      <p><strong>Phone:</strong> +254 712 345678</p>
+    </div>
+    <div class="social">
+      <h3>🔗 Follow Us</h3>
+      <p>Facebook | Twitter | Instagram</p>
+    </div>
+    <div class="info">
+      <h3>ℹ️ School Info</h3>
+      <p>Quality Education with Christian Values</p>
+      <p>&copy; 2026 Tassia School. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Sammykyalloh. All Rights Reserved.</div>
+</body>
+</html>
